@@ -29,16 +29,17 @@ def build_risk_score(rng, orders, customers):
         + cfg.RISK_PER_BUREAU_100 * (bureau - cfg.BUREAU_MEAN) / 100 
         + cfg.RISK_THIN_FILE * thin
         + cfg.RISK_PER_BASKET_RATIO * ratio
-        + rng.normal(0, cfg.RISK_NOISE_SD, len(df))
     )
+    noise=rng.normal(0,cfg.RISK_NOISE_SD,len(df))
 
-    return risk.to_numpy()
+    return risk.to_numpy(),noise
 
 
 def add_labels(rng, orders, customers):
 
-    risk = build_risk_score(rng, orders, customers)
-    true_pd = sigmoid(risk)
+    risk,noise = build_risk_score(rng, orders, customers)
+    true_pd = sigmoid(risk+noise)
+    signal_pd=sigmoid(risk)
     is_fraud=(orders["is_fraud_order"].to_numpy() if "is_fraud_order" in orders else np.zeros(len(orders),dtype=bool))
     defaulted = (rng.random(len(orders)) < true_pd) | is_fraud
 
@@ -49,6 +50,7 @@ def add_labels(rng, orders, customers):
             "label_known_date": orders["order_date"]
             + pd.Timedelta(days=cfg.LABEL_WINDOWS_DAYS),
             "true_pd": true_pd,
+            "signal_pd":signal_pd,
             "is_fraud_order":is_fraud
         }
     )
