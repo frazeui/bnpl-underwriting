@@ -4,3 +4,9 @@ data/
 mlruns/
 .env
 .vscode/
+
+mlflow.db
+
+mlflow.db
+
+mlflow.db

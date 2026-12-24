@@ -35,8 +35,8 @@ def build_training_table(data_dir="data/raw"):
         )
     )
     df["account_age_days"] = (df["order_date"] - df["signup_date"]).dt.total_seconds() / 86400
-    df["basket_to_income"]=df["amount_sar"]/df["bureau_score"].isna().astype(int)
-    df["bureau_missing"]=df["bureau_score"].isna().sum()
+    df["basket_to_income"]=df["amount_sar"]/df["monthly_income_sar"]
+    df["bureau_missing"]=df["bureau_score"].isna().astype(int)
     
     df=df[df['is_labeled'] & ~df["is_fraud_order"]].copy()
     df[TARGET]=df[TARGET].astype(int)
