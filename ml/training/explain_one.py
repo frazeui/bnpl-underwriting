@@ -1,13 +1,15 @@
-import json 
+import json
 import sys
+
 import lightgbm as lgb
-import numpy as np 
+import numpy as np
 import pandas as pd
 
 sys.path.insert(0,"ml/features")
-from build_table import build_training_table,split_by_time
+from build_table import build_training_table, split_by_time
 
-meta=json.load(open("models/feature_list.json"))
+with open("models/feature_list.json") as f:
+    meta=json.load(f)
 model=lgb.Booster(model_file="models/pd_model.txt")
 
 _,test=split_by_time(build_training_table())
@@ -29,3 +31,11 @@ print("\nTop 3 risk-increasing:")
 
 top=pd.Series(shap,index=meta["features"]).sort_values(ascending=False).head(3)
 print(top.round(3).to_string())
+
+
+sys.path.insert(0,"ml")
+from reasons import top_reasons
+
+print("\nReasons Code")
+for code,value in top_reasons(dict(zip(meta["features"],shap))):
+   print(f"{code:24s} {value:.3f}")

@@ -1,13 +1,19 @@
 import json
 import sys
 from pathlib import Path
+
 import lightgbm as lgb
-import numpy as np 
+import numpy as np
 from train_baseline import PARAMS
 
 sys.path.insert(0,"ml/features")
-from build_table import CATEGORICAL,FEATURES,TARGET,build_training_table,split_by_time
-
+from build_table import (
+    CATEGORICAL,
+    FEATURES,
+    TARGET,
+    build_training_table,
+    split_by_time,
+)
 
 train,test=split_by_time(build_training_table())
 
@@ -26,4 +32,4 @@ meta={
 loaded=lgb.Booster(model_file=str(out/"pd_model.txt"))
 diff=np.abs(loaded.predict(test[FEATURES])-model.predict_proba(test[FEATURES])[:,1])
 
-print(f"max diff: {diff.max():.10f}")
+print(f"max diff: {diff.max():.10f}") 

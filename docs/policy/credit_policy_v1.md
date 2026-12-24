@@ -1,6 +1,6 @@
 # Credit Policy v1: BNPL Underwriting
 
-**Version:** 1.0 | **Market:** Saudi Arabia | **Currency:** SAR | **Status:** Draft (simulation project)
+**Version:** 1.1 | **Market:** Saudi Arabia | **Currency:** SAR | **Status:** Draft (simulation project)
 
 > All numbers are starting assumptions for a simulated environment. Every rule has an ID
 > (`POL-x.x`) so the rules engine, the policy-RAG agent, and the evals can cite it.
@@ -161,6 +161,10 @@ Fraud-related decline reasons are **internal**. Customer-facing messages must be
 | `R20_MODERATE_RISK` | Moderate risk, reduced terms | Yes |
 | `R21_REFER_HIGH_RISK` | Needs manual review | Yes ("under review") |
 | `R22_HIGH_RISK` | Risk above appetite | Yes (generic) |
+| `R23_CREDIT_HISTORY` | Credit history raises risk | Yes |
+| `R24_AFFORDABILITY` | Purchase or obligations high for income | Yes |
+| `R25_EMPLOYMENT_PROFILE` | Employment profile raises risk | Yes |
+| `R26_PURCHASE_PROFILE` | Purchase type or plan raises risk | No |
 | `R30_EXCEEDS_LIMIT` | Basket above available limit | Yes |
 | `R31_HIGH_UTILIZATION` | Limit heavily used | Yes |
 | `R32_RECENT_LATE_PAYMENT` | Recent late payment | Yes |
@@ -189,4 +193,4 @@ Fraud-related decline reasons are **internal**. Customer-facing messages must be
 
 | Version | Date | Change |
 |---|---|---|
-| 1.0 | 2026-11-12 | Initial draft |
+| 1.1 | 2026-12-24 | Added ML reason codes R23 to R26 |

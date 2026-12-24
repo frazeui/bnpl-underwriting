@@ -1,0 +1,19 @@
+version: "1.0"
+codes:
+  R23_CREDIT_HISTORY:
+    customer_facing: true
+    features: [bureau_score,bureau_missing]
+  
+  R24_AFFORDABILITY:
+    customer_facing: true
+    features: [basket_to_income,dti,monthly_income_sar,monthly_obligations_sar,amount_sar]
+
+  R25_EMPLOYMENT_PROFILE:
+    customer_facing: true
+    features: [employment_type]
+  
+  R26_PURCHASE_PROFILE:
+    customer_facing: true
+    features: [category,plan,tenor_days,avg_ticket,risk_tier]
+  
+excluded: [age,kyc_verified,phone_verified]
