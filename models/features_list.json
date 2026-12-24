@@ -1,0 +1,49 @@
+{
+  "features": [
+    "age",
+    "monthly_income_sar",
+    "monthly_obligations_sar",
+    "dti",
+    "bureau_score",
+    "amount_sar",
+    "tenor_days",
+    "avg_ticket",
+    "basket_to_income",
+    "bureau_missing",
+    "employment_type",
+    "category",
+    "plan",
+    "risk_tier",
+    "kyc_verified",
+    "phone_verified"
+  ],
+  "categories": {
+    "employment_type": [
+      "salaried_gov",
+      "salaried_private",
+      "self_employed",
+      "student_unemployed"
+    ],
+    "category": [
+      "beauty",
+      "electronics",
+      "fashion",
+      "gift_cards",
+      "grocery",
+      "health",
+      "home",
+      "jewelry",
+      "travel"
+    ],
+    "plan": [
+      "installments_6m",
+      "pay_in_3",
+      "pay_in_4"
+    ],
+    "risk_tier": [
+      "high",
+      "low",
+      "medium"
+    ]
+  }
+}
