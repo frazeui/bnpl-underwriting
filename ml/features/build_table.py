@@ -3,11 +3,11 @@ import pandas as pd
 NUMERIC = [
     "age", "monthly_income_sar", "monthly_obligations_sar", "dti", "bureau_score",
     "amount_sar", "tenor_days", "avg_ticket",
-    "account_age_days", "basket_to_income", "bureau_missing",
+     "basket_to_income", "bureau_missing",
 ]
 
 CATEGORICAL=[
-    "city","employment_type","category","plan","risk_tier"
+    "employment_type","category","plan","risk_tier"
 ]
 
 BOOLEAN=["kyc_verified","phone_verified"]
@@ -34,8 +34,7 @@ def build_training_table(data_dir="data/raw"):
             merchants[["merchant_id","risk_tier","avg_ticket"]],on="merchant_id"
         )
     )
-    
-    df["account_age_days"]=(df["order_date"]-df["signup_date"]).dt.total_seconds()
+    df["account_age_days"] = (df["order_date"] - df["signup_date"]).dt.total_seconds() / 86400
     df["basket_to_income"]=df["amount_sar"]/df["bureau_score"].isna().astype(int)
     df["bureau_missing"]=df["bureau_score"].isna().sum()
     

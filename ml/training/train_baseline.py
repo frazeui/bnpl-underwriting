@@ -87,7 +87,7 @@ def main():
     
     mlflow.set_tracking_uri("sqlite:///mlflow.db")
     mlflow.set_experiment("bnpl-pd-model")
-    with mlflow.start_run(run_name="lgbm_regularized"):
+    with mlflow.start_run(run_name="lgbm_16_features"):
         mlflow.log_params(PARAMS)
         mlflow.log_param("n_features", len(FEATURES))
         mlflow.log_param("train_rows", len(train))
