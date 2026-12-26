@@ -28,6 +28,22 @@ def pd_band(pd_value,thin_file):
         band=bands[1]
     return band["band"],band["decision"],band["code"]
 
+def apply_fraud_rules(order,result):
+    result["step_up"]=False
+    for rule in RULES["fraud_rules"]:
+        hit=all(OPS[c["op"]](order[c["field"]],c["value"])for c in rule["when"])
+        if not hit:
+            continue
+        
+        result["codes"].append(rule["code"])
+        if rule["action"]=="STEP_UP":
+            result["step_up"]=True
+        
+        elif result["decision"]!="DECLINE":
+            result['decision']="REFER"
+            result["available"]=None
+    
+    return result
 def decide(order,score_fn):
     failed=check_hard_rules(order)
     if failed:
@@ -47,4 +63,5 @@ def decide(order,score_fn):
             decision="DECLINE"
             codes.append("R30_EXCEEDS_LIMIT")
     
-    return {"decision":decision,"pd":pd_value,"codes":codes,"available":available}
+    result= {"decision":decision,"pd":pd_value,"codes":codes,"available":available}
+    return apply_fraud_rules(order,result=result)

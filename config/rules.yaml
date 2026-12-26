@@ -19,3 +19,9 @@ bands:
 limits:
   by_band: {A: 3000,B: 1000}
   thin_file: 500
+
+fraud_rules:
+  - {action: STEP_UP,code: R50_VELOCITY_1H,when:[{field: orders_1h,op: gt,value: 3}]}
+  - {action: REFER,code: R51_VELOCITY_24H,when:[{field: orders_24h,op: gt,value: 6}]}
+  - {action: REFER,code: R52_SHARED_DEVICE,when:[{field: accounts_on_device,op: gt,value: 3}]}
+  - {action: STEP_UP,code: R54_NEW_ACCOUNT_HIGH_VALUE,when:[{field: account_age_hours,op: lt,value: 24},{field: amount_sar,op: gt,value: 1500}]}
