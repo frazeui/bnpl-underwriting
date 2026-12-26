@@ -1,0 +1,21 @@
+version: "1.0"
+hard_rules: 
+  - {id: POL-2.1,field: age,op: lt,value: 18, code: R01_UNDERAGE}
+  - {id: POL-2.2,field: kyc_verified,op: eq,value: false, code: R02_ID_NOT_VERIFIED}
+  - {id: POL-2.3,field: phone_verified,op: eq,value: false, code: R03_PHONE_NOT_VERIFIED}
+  - {id: POL-2.4,field: sanctions_hit,op: eq,value: true, code: R04_SANCATIONS_HIT}
+  - {id: POL-2.5,field: confirmed_fraud,op: eq,value: true, code: R05_CONFIRMED_FRAUD}
+  - {id: POL-2.6,field: max_days_overdue,op: gt,value: 30, code: R06_SEVERE_DECLINED}
+  - {id: POL-2.7,field: bureau_score,op: lt,value: 550, code: R07_LOW_BUREAU_SCORE}
+  - {id: POL-2.8,field: active_orders,op: gt,value: 3, code: R08_TOO_MANY_ACTIVE_ORDERS}
+  - {id: POL-2.9,field: merchant_blocked,op: eq,value: true, code: R09_MERCHANT_BLOCKED}
+
+bands: 
+  - {band: A,below: 0.03,decision: APPROVE, code: null}
+  - {band: B,below: 0.08,decision: APPROVE_REDUCED, code: R20_MODERATE_RISK}
+  - {band: C,below: 0.15,decision: REFER, code: R21_REFER_HIGH_RISK}
+  - {band: D,below: 1.01,decision: DECLINE, code: R22_HIGH_RISK}
+
+limits:
+  by_band: {A: 3000,B: 1000}
+  thin_file: 500

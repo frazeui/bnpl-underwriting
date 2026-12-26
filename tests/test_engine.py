@@ -1,0 +1,32 @@
+import sys
+import pytest
+
+sys.path.insert(0,"services/decision")
+from engine import decide
+
+
+
+BASE = dict(
+    age=30, kyc_verified=True, phone_verified=True, sanctions_hit=False,
+    confirmed_fraud=False, max_days_overdue=0, bureau_score=700,
+    active_orders=0, merchant_blocked=False, completed_orders=3,
+    outstanding_sar=0, amount_sar=200,
+)
+
+@pytest.mark.parametrize(
+    "pd_value,change,decision,available",
+    [
+        (0.01,{},"APPROVE",3000),
+        (0.05,{"amount_sar":1500},"DECLINE",1000),
+        (0.10,{},"REFER",None),
+        (0.20,{},"DECLINE",None),
+        (0.01,{"amount_sar":800,"outstanding_sar":2500},"DECLINE",500),
+        (0.01,{"bureau_score":500},"DECLINE",0),
+        (0.01,{"bureau_score":None,"completed_orders":0},"APPROVE_REDUCED",500)
+    ],
+)
+
+def test_decide(pd_value,change,decision,available):
+    result=decide(BASE|change,lambda order: pd_value)
+    assert result["decision"]==decision
+    assert result["available"]==available
