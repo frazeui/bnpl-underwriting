@@ -1,6 +1,7 @@
-import config as cfg
 import numpy as np
 import pandas as pd
+
+import config as cfg
 
 
 def mark_fraud_customers(rng,customers):

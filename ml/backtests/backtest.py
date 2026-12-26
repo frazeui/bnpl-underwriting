@@ -10,7 +10,6 @@ sys.path.insert(0,"services/decision")
 from build_table import build_training_table
 from engine import decide
 
-
 df=build_training_table(include_fraud=True)
 devices=pd.read_parquet("data/raw/customers.parquet").set_index("customer_id")["device_id"]
 
@@ -40,8 +39,8 @@ for col,values in meta["categories"].items():
 
 test["pd"]=lgb.Booster(model_file="models/pd_model.txt").predict(X)
 
-ASSUMED = dict(sanctions_hit=False, confirmed_fraud=False, max_days_overdue=0,
-               active_orders=0, merchant_blocked=False, outstanding_sar=0)
+ASSUMED = {"sanctions_hit": False, "confirmed_fraud": False, "max_days_overdue": 0,
+               "active_orders": 0, "merchant_blocked": False, "outstanding_sar": 0}
 
 results= []
 
