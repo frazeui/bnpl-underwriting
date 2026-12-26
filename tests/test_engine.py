@@ -1,17 +1,16 @@
 import sys
+
 import pytest
 
 sys.path.insert(0,"services/decision")
 from engine import decide
 
-
-
-BASE = dict(
-    age=30, kyc_verified=True, phone_verified=True, sanctions_hit=False,
-    confirmed_fraud=False, max_days_overdue=0, bureau_score=700,
-    active_orders=0, merchant_blocked=False, completed_orders=3,
-    outstanding_sar=0, amount_sar=200,
-)
+BASE = {
+    "age": 30, "kyc_verified": True, "phone_verified": True, "sanctions_hit": False,
+    "confirmed_fraud": False, "max_days_overdue": 0, "bureau_score": 700,
+    "active_orders": 0, "merchant_blocked": False, "completed_orders": 3,
+    "outstanding_sar": 0, "amount_sar": 200,
+}
 
 @pytest.mark.parametrize(
     "pd_value,change,decision,available",
