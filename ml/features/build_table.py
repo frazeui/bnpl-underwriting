@@ -15,7 +15,7 @@ BOOLEAN=["kyc_verified","phone_verified"]
 FEATURES=NUMERIC+CATEGORICAL+BOOLEAN
 TARGET="default_flag"
 
-def build_training_table(data_dir="data/raw"):
+def build_training_table(data_dir="data/raw",include_fraud=False):
     customers=pd.read_parquet(f"{data_dir}/customers.parquet")
     merchants=pd.read_parquet(f"{data_dir}/merchants.parquet")
     labels=pd.read_parquet(f"{data_dir}/labels.parquet")
@@ -38,7 +38,10 @@ def build_training_table(data_dir="data/raw"):
     df["basket_to_income"]=df["amount_sar"]/df["monthly_income_sar"]
     df["bureau_missing"]=df["bureau_score"].isna().astype(int)
     
-    df=df[df['is_labeled'] & ~df["is_fraud_order"]].copy()
+    keep=df["is_labeled"]
+    if not include_fraud:
+        keep=keep & ~df["is_fraud_order"]
+    df=df[keep].copy()
     df[TARGET]=df[TARGET].astype(int)
     
     for col in CATEGORICAL:

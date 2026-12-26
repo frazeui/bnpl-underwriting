@@ -42,3 +42,8 @@ def test_shared_device(pd_value,decision):
     result=decide(BASE|{"accounts_on_device":5},lambda order:pd_value)
     assert result["decision"]==decision
     assert "R52_SHARED_DEVICE" in result["codes"]
+    
+def test_hard_decline_has_some_keys():
+    approved=decide(BASE,lambda order: 0.01)
+    declined=decide(BASE|{"bureau_score":500},lambda order: 0.01)
+    assert approved.keys()==declined.keys()

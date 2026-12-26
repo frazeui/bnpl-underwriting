@@ -47,7 +47,7 @@ def apply_fraud_rules(order,result):
 def decide(order,score_fn):
     failed=check_hard_rules(order)
     if failed:
-        return {"decision":'DECLINE',"pd":None,"codes":failed,"available": 0}
+        return {"decision":'DECLINE',"pd":None,"codes":failed,"available": 0,"step_up":False}
     
     pd_value=score_fn(order)
     thin=order["bureau_score"] is None and order["completed_orders"] < 2

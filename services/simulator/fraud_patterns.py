@@ -48,7 +48,7 @@ def _build(rng,cust_ids,dates,merchants):
     
     risky=merchants[merchants["risk_tier"] == "high"].reset_index(drop=True)
     m=risky.iloc[rng.integers(0,len(risky),n)].reset_index(drop=True)
-    plan=rng.choice(["pay in 3","pay in 4"],size=n)
+    plan=rng.choice(["pay_in_3","pay_in_4"],size=n)
     hi=pd.Series(plan).map({k:v["max"] for k,v in cfg.PLANS.items()})
     
     amount=np.clip(m["avg_ticket"]*rng.uniform(1.0,2.0,n),500,hi)

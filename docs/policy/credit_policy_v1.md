@@ -1,6 +1,6 @@
 # Credit Policy v1: BNPL Underwriting
 
-**Version:** 1.1 | **Market:** Saudi Arabia | **Currency:** SAR | **Status:** Draft (simulation project)
+**Version:** 1.2 | **Market:** Saudi Arabia | **Currency:** SAR | **Status:** Draft (simulation project)
 
 > All numbers are starting assumptions for a simulated environment. Every rule has an ID
 > (`POL-x.x`) so the rules engine, the policy-RAG agent, and the evals can cite it.
@@ -43,7 +43,7 @@ An application or checkout failing any rule below is declined without scoring.
 ## 3. Risk model and score bands (POL-3)
 
 - POL-3.1: **Default definition:** an order is "bad" if any installment is 60+ days past due within 120 days of the order date.
-- POL-3.2: The PD model outputs a **calibrated** probability of default. Calibration is checked on every model release.
+- POL-3.2: The PD model outputs a probability of default. v1 uses the raw (not post-calibrated) output; calibration is checked on every model release.
 - POL-3.3: Score bands are applied after the hard rules in POL-2.
 
 | Band | PD range | Action | Reason code (when not full approval) |
@@ -193,4 +193,4 @@ Fraud-related decline reasons are **internal**. Customer-facing messages must be
 
 | Version | Date | Change |
 |---|---|---|
-| 1.1 | 2026-12-24 | Added ML reason codes R23 to R26 |
+| 1.2 | 2026-12-24 | Added ML reason codes R23 to R26 |
