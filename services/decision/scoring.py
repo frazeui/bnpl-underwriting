@@ -67,5 +67,6 @@ def score(**request):
         contrib=MODEL.predict(to_frame(order),pred_contrib=True)[0][:-1]
         reasons=top_reasons(dict(zip(META["features"],contrib)))
         result["codes"]+=[code for code,_ in reasons]
-    
+
+    result["features"]=order
     return result
