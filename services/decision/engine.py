@@ -1,6 +1,11 @@
+import logging
 import operator
 
 import yaml
+
+logger = logging.getLogger(__name__)
+
+
 
 OPS={"lt":operator.lt,"gt":operator.gt,"eq":operator.eq}
 
@@ -29,7 +34,7 @@ def pd_band(pd_value,thin_file):
     return band["band"],band["decision"],band["code"]
 
 def apply_fraud_rules(order,result):
-    result["step_up"]=False
+    result.setdefault("step_up",False)
     for rule in RULES["fraud_rules"]:
         hit=all(OPS[c["op"]](order[c["field"]],c["value"])for c in rule["when"])
         if not hit:
@@ -44,12 +49,29 @@ def apply_fraud_rules(order,result):
             result["available"]=None
     
     return result
+
+def fallback(order):
+    available=max(RULES["limits"]["fallback"]-order["outstanding_sar"],0)
+    code=["FALLBACK_MODE"]
+    decision="APPROVE_REDUCED"
+    if order['amount_sar'] > available:
+        decision="DECLINE"
+        code.append("R30_EXCEEDS_LIMIT")    
+    
+    return {"decision":decision,"pd":None,"code":code,"available":available,"step_up":order["completed_orders"]<1}
+        
 def decide(order,score_fn):
     failed=check_hard_rules(order)
     if failed:
         return {"decision":'DECLINE',"pd":None,"codes":failed,"available": 0,"step_up":False}
     
-    pd_value=score_fn(order)
+    try:
+        pd_value=score_fn(order)
+    
+    except Exception:
+        logger.exception("model failed,using fallback")
+        return apply_fraud_rules(order,fallback(order))
+    
     thin=order["bureau_score"] is None and order["completed_orders"] < 2
     band,decision,code=pd_band(pd_value,thin)
     codes=[code] if code else []
