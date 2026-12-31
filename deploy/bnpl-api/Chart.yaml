@@ -1,0 +1,3 @@
+apiVersion: v2
+name: bnpl-api
+version: 0.10

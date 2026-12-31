@@ -1,0 +1,54 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bnpl-rules
+data:
+  rules.yaml: {{required "rules missing" .Values.rules | quote}}
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bnpl-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bnpl-api
+  template:
+    metadata:
+      labels:
+        app: bnpl-api
+      annotations:
+        checksum/rules: {{ .Values.rules | sha256sum }}
+    spec:
+      containers:
+      - name: bnpl-api
+        image: bnpl-api:0.1
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8000
+        readinessProbe:
+          httpGet:
+            {path: /health,port: 8000}
+        volumeMounts:
+          - mountPath: /app/config/rules.yaml
+            name: rules
+            subPath: rules.yaml
+      volumes: 
+        - name: rules
+          configMap:
+            name: bnpl-rules
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bnpl-api
+spec:
+  selector:
+    app: bnpl-api
+  ports:
+  - port: 8000
+    targetPort: 8000
+

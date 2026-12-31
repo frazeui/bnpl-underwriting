@@ -1,5 +1,6 @@
 import json
 import sys
+import yaml
 from pathlib import Path
 
 sys.path.insert(0,"ml")
@@ -15,3 +16,10 @@ def test_every_feature_mapped_exactly_once():
 def test_every_code_is_in_policy():
     for code in CONFIG["codes"]:
         assert f"`{code}`" in POLICY,code
+
+def test_every_rule_code_is_in_policy():
+    rules=yaml.safe_load(Path("config/rules.yaml").read_text())
+    for section in ("hard_rules","bands","fraud_rules"):
+        for rule in rules[section]:
+            if rule["code"]:
+                assert f"`{rule['code']}`" in POLICY,rule["code"]
