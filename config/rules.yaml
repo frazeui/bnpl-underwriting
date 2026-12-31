@@ -1,4 +1,4 @@
-version: "1.0"
+version: "1.1"
 hard_rules: 
   - {id: POL-2.1,field: age,op: lt,value: 18, code: R01_UNDERAGE}
   - {id: POL-2.2,field: kyc_verified,op: eq,value: false, code: R02_ID_NOT_VERIFIED}
@@ -19,6 +19,7 @@ bands:
 limits:
   by_band: {A: 3000,B: 1000}
   thin_file: 500
+  fallback: 500
 
 fraud_rules:
   - {action: STEP_UP,code: R50_VELOCITY_1H,when:[{field: orders_1h,op: gt,value: 3}]}

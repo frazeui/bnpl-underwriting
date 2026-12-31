@@ -47,3 +47,22 @@ def test_hard_decline_has_some_keys():
     approved=decide(BASE,lambda order: 0.01)
     declined=decide(BASE|{"bureau_score":500},lambda order: 0.01)
     assert approved.keys()==declined.keys()
+    
+
+def broken_model(order):
+    raise RuntimeError("model down")
+
+@pytest.mark.parametrize(
+    "change , decision, step_up",
+    [
+        ({},"APPROVE_REDUCED",False),
+        ({"completed_orders":0},"APPROVE_REDUCED",True),
+        ({"amount_sar":800},"DECLINE",False),
+    ],
+)
+
+def test_fallback(change,decision,step_up):
+    result=decide(BASE | change, broken_model)
+    assert result["decision"]==decision
+    assert result["step_up"]==step_up
+    assert "FALLBACK_MODE" in result["code"]
