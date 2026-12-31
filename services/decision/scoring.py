@@ -1,12 +1,12 @@
 import json
 import sys
 from datetime import datetime
+
 import lightgbm as lgb
 import pandas as pd
 
-
 sys.path.insert(0,"ml")
-from engine import RULES,decide
+from engine import RULES, decide
 from reasons import top_reasons
 
 CUSTOMERS_COL=["age","employment_type","monthly_income_sar","monthly_obligations_sar","dti","bureau_score","kyc_verified","phone_verified"]

@@ -1,8 +1,9 @@
 from typing import Literal
-from fastapi import FastAPI,HTTPException
-from pydantic import BaseModel, Field,model_validator
+
 from engine import RULES
-from scoring import UnkownId,score
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field, model_validator
+from scoring import UnkownId, score
 
 app=FastAPI(title="BNPL Decision API")
 
