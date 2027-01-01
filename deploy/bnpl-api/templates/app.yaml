@@ -3,8 +3,7 @@ kind: ConfigMap
 metadata:
   name: bnpl-rules
 data:
-  rules.yaml: {{required "rules missing" .Values.rules | quote}}
-
+  rules.yaml: {{ required "rules missing" .Values.rules | quote }}
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -23,23 +22,27 @@ spec:
         checksum/rules: {{ .Values.rules | sha256sum }}
     spec:
       containers:
-      - name: bnpl-api
-        image: bnpl-api:0.1
-        imagePullPolicy: Never
-        ports:
-        - containerPort: 8000
-        readinessProbe:
-          httpGet:
-            {path: /health,port: 8000}
-        volumeMounts:
-          - mountPath: /app/config/rules.yaml
-            name: rules
-            subPath: rules.yaml
-      volumes: 
+        - name: api
+          image: bnpl-api:0.1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+          env:
+            - {name: PGHOST, value: bnpl-db}
+            - {name: PGUSER, value: bnpl}
+            - {name: PGDATABASE, value: bnpl}
+            - {name: PGCONNECT_TIMEOUT, value: "2"}
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef: {name: bnpl-db, key: password}
+          readinessProbe:
+            httpGet: {path: /health, port: 8000}
+          volumeMounts:
+            - {name: rules, mountPath: /app/config/rules.yaml, subPath: rules.yaml}
+      volumes:
         - name: rules
           configMap:
             name: bnpl-rules
-
 ---
 apiVersion: v1
 kind: Service
@@ -49,6 +52,5 @@ spec:
   selector:
     app: bnpl-api
   ports:
-  - port: 8000
-    targetPort: 8000
-
+    - port: 8000
+      targetPort: 8000
