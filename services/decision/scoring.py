@@ -4,6 +4,7 @@ from datetime import datetime
 
 import lightgbm as lgb
 import pandas as pd
+from audit import recent_customer
 
 sys.path.insert(0,"ml")
 from engine import RULES, decide
@@ -47,6 +48,9 @@ def build_order(customer_id,merchant_id,amount_sar,plan):
         "sanctions_hit": False,"confirmed_fraud": False,
         "max_days_overdue": 0,"merchant_blocked": False, 
     }
+    last_hour,last_day=recent_customer(customer_id)
+    order["orders_1h"]=last_hour+1
+    order["orders_24h"]=last_day+1
     return order 
 
 def to_frame(order):
