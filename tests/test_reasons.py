@@ -1,7 +1,8 @@
 import json
 import sys
-import yaml
 from pathlib import Path
+
+import yaml
 
 sys.path.insert(0,"ml")
 from reasons import CONFIG

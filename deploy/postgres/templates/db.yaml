@@ -1,0 +1,44 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: bnpl-db
+spec:
+  selector: {app: bnpl-db}
+  ports: [{port: 5432}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: bnpl-db
+spec:
+  serviceName: bnpl-db
+  replicas: 1
+  selector:
+    matchLabels: {app: bnpl-db}
+  template:
+    metadata:
+      labels: {app: bnpl-db}
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          ports: [{containerPort: 5432}]
+          env:
+            - {name: POSTGRES_USER, value: bnpl}
+            - {name: POSTGRES_DB, value: bnpl}
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: bnpl-db, key: password}
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-h", "127.0.0.1", "-U", "bnpl"]
+          resources:
+            limits: {memory: 256Mi}
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/postgresql/data}
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests: {storage: 1Gi}
