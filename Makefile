@@ -22,3 +22,8 @@ data/raw/customers.parquet:
 
 down:
 > k3d cluster stop bnpl
+api:
+> docker build -t bnpl-api:0.1 .
+> k3d image import bnpl-api:0.1 -c bnpl
+> $(K) rollout restart deploy/bnpl-api
+> $(K) rollout status deploy/bnpl-api --timeout=180s
